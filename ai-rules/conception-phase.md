@@ -1,170 +1,209 @@
-<!-- filepath: /Users/thamwattanavekin/Desktop/gen-e2-training-example/ai-rules/conception-phase.md -->
+---
+description: Rules and required outputs for the conception phase documentation
+lastUpdated: 2025-12-17
+version: 1.0.0
+maintainers: ["Gen-e2 Team"]
+---
 
-# Conception Phase (AI-Assisted)
+# Conception phase (documentation rules)
 
-## Purpose
-Define how AI will assist during the **conception phase** and what **conception outputs** should be produced.
+This document defines **what must be produced** during the conception phase and **how it must be structured** in this repository.
 
-This document acts as the shared contract for:
-- What information the requester must provide
-- What the AI will generate and how
-- What “done” looks like for conception
+The purpose is to ensure consistent, reviewable documentation for:
+- Epic-level scope and business context
+- Use cases with clear user/system behavior, edge cases, and acceptance criteria
+- UI guidance that can be handed to design/engineering without implementation code
 
-## When to use this phase
-Use the conception phase when you:
-- Have an idea but need to clarify scope, users, and success criteria
-- Want to explore solution options and trade-offs before implementation
-- Need a minimal, testable plan that can be handed to design/engineering
+> Source of truth: these rules are aligned with the reusable AI prompt template at `.github/templates/conception.md`.
 
-## AI role (what the AI does)
-The AI acts as a *product + engineering copilot* to:
-- Ask targeted questions to remove ambiguity
-- Extract requirements, constraints, and assumptions
-- Propose solution approaches and evaluate trade-offs
-- Produce a structured conception output (see below)
-- Identify risks, unknowns, and validation steps
+---
 
-## User role (what you provide)
-Provide as much as possible, even if incomplete:
-- Problem statement / motivation
-- Intended users and primary use-cases
-- Constraints (time, tech stack, budget, policy, privacy)
-- Non-goals (what is explicitly out of scope)
-- Any existing context (docs, links, current system behavior)
+## Goals
 
-If you cannot provide these, the AI will prompt with questions.
+During conception, your outputs must:
+- Capture **who** the users are and **why** the work matters (business value)
+- Define **scope boundaries** to prevent uncontrolled expansion
+- Enumerate **use cases** and describe each with sufficient detail to design and build
+- Make unknowns explicit via **Assumptions** and **Open questions** sections (do not block progress)
 
-## Process (workflow)
-1. **Intake & clarification**
-   - AI asks questions until scope and goals are coherent.
-   - AI logs assumptions when answers are unavailable.
+---
 
-2. **Synthesis**
-   - AI turns the conversation into structured requirements.
-   - AI identifies implied requirements and edge cases.
+## Repository output structure (required)
 
-3. **Optioning & recommendation**
-   - AI proposes 1–3 approaches with trade-offs.
-   - AI recommends one approach aligned to constraints.
+All conception documentation for a given epic must be created under `docs/epics/`.
 
-4. **Conception output generation**
-   - AI produces the conception output sections below.
+### Epic folder structure
 
-5. **Review & iteration**
-   - User confirms, edits, or rejects sections.
-   - AI updates outputs accordingly.
+For an epic named `[EPIC_NAME]`, create this structure:
 
-## Conception Output (deliverables)
-The AI should produce a single coherent “conception pack” containing:
+- `docs/epics/[EPIC_NAME]/`
+  - `feature-scope.md` *(optional, existing pattern in this repo)*
+  - `[EPIC_NAME].md` *(required; epic overview and use case list)*
+  - `use-cases/`
+    - `NNN-[use-case-name]/`
+      - `description.md` *(required)*
+      - `implementation-plan.md` *(optional; not part of conception rules, but may exist)*
+      - `diagrams/` *(optional; existing pattern in this repo)*
 
-### 1) One-sentence summary
-- A crisp statement of what is being built and for whom.
+### Naming rules
 
-### 2) Problem statement
-- What pain exists today and why it matters.
+- Use case folder names must be:
+  - `NNN-[use-case-name]`
+  - `NNN` is a **3-digit, zero-padded** sequence (`001`, `002`, ...).
+  - `[use-case-name]` is **kebab-case** and descriptive (e.g., `create-quote`, `approve-request`).
+- Use case `description.md` files are the **only required** per-use-case deliverable for the conception phase.
 
-### 3) Goals & non-goals
-- **Goals**: measurable outcomes.
-- **Non-goals**: explicitly excluded scope.
+---
 
-### 4) Users & use-cases
-- Primary user personas (1–3)
-- Top workflows / jobs-to-be-done
+## Inputs and sources (required reading)
 
-### 5) Requirements
-Split into:
-- **Functional requirements** (what the system must do)
-- **Non-functional requirements** (performance, reliability, security, privacy, accessibility)
+When writing or generating conception docs, use:
 
-### 6) Assumptions & constraints
-- Assumptions made due to missing info
-- Constraints from business/tech/policy
+- Primary context:
+  - `docs/business-concept.md`
+- Supporting context (scan as needed for evidence):
+  - `docs/sources/` (e.g., transcripts, research, competitor analysis, workshop outputs)
 
-### 7) Proposed solution (high level)
-- System overview (components and responsibilities)
-- Data flow (inputs → processing → outputs)
-- Integrations (if any)
+If design guidance is required, consult the relevant design rules/tokens if present in `ai-rules/`.
 
-### 8) Alternatives considered
-For each alternative:
-- Pros
-- Cons
-- Why rejected (or why still viable)
+---
 
-### 9) Risks & mitigations
-- Technical risks
-- Product risks
-- Delivery risks
-- Mitigation plan + what must be validated early
+## Required outputs and content
 
-### 10) Success metrics
-- KPIs and how they will be measured
+### 1) Epic file (required)
 
-### 11) Open questions
-- Items that block finalization
-- Next questions to answer
+**File:** `docs/epics/[EPIC_NAME]/[EPIC_NAME].md`
 
-### 12) Milestones (optional)
-- Thin-slice v0
-- v1
-- Future enhancements
+This file must include the following sections, in this order.
 
-## Output format requirements
-- Use clear headings and bullet lists.
-- Prefer specific acceptance criteria over vague statements.
-- Mark uncertain items explicitly as **Assumption**.
-- Keep the scope minimal and testable.
+#### A. Overview
+- One-paragraph summary of the epic
+- Links to the most relevant source documents in `docs/` and `docs/sources/`
 
-## Prompting rubric (questions the AI should ask)
-AI should ask only what is necessary, in this order:
-1. **Who is the user and what is the top workflow?**
-2. **What does success look like (metrics or concrete outcomes)?**
-3. **What must NOT be built (non-goals)?**
-4. **Constraints**: stack, timeline, budget, compliance, data sensitivity.
-5. **Key edge cases** and failure modes.
+#### B. Personas
+For each persona, document:
+- **Role**
+- **Responsibilities**
+- **Interaction with the system**
+- **Pain points**
+- **Needs**
+- **Capabilities and limitations**
 
-## Conception Phase template (copy/paste)
-> Fill this out with the AI during a session.
+> Keep personas grounded in the source material. If uncertain, add to Assumptions.
 
-### Summary
--
+#### C. Scope and boundaries
+- In-scope capabilities
+- Out-of-scope capabilities
+- Constraints (e.g., regulatory, technical, operational)
+- Dependencies (teams/systems/data)
 
-### Problem
--
+#### D. Business value and justification
+- Expected outcomes and why it matters
+- Any measurable metrics (if available)
+- Risks of not doing the work
 
-### Goals
--
+#### E. Use case list (required)
+Provide a **numbered list** of use cases.
 
-### Non-goals
--
+Each use case entry must include:
+- **Who** (primary actor/persona)
+- **When** (trigger/context)
+- **Why / value** (benefit)
+- Link to the corresponding use case folder `description.md`
 
-### Users & Use-cases
--
+#### F. Assumptions (required when applicable)
+Add only when you had to infer missing details.
 
-### Requirements
-**Functional**
--
+#### G. Open questions (required when applicable)
+Add only when the team needs to confirm/decide.
 
-**Non-functional**
--
+---
 
-### Assumptions & Constraints
--
+### 2) Use case file (required per use case)
 
-### Proposed Solution (High Level)
--
+**File:** `docs/epics/[EPIC_NAME]/use-cases/NNN-[use-case-name]/description.md`
 
-### Alternatives Considered
--
+Each use case `description.md` must include the sections below.
 
-### Risks & Mitigations
--
+#### A. Use case summary
+- Name
+- Goal
+- Primary actor
+- Stakeholders (if relevant)
 
-### Success Metrics
--
+#### B. Preconditions and postconditions
+- Preconditions: what must be true before the scenario begins
+- Postconditions: what the system guarantees after completion (success + failure where relevant)
 
-### Open Questions
--
+#### C. Main scenario (step-by-step)
+Write a clear sequence of:
+- **User actions**
+- **System responses**
 
-### Milestones (optional)
--
+Use numbered steps.
+
+#### D. Mermaid user flow diagram (required)
+Include a Mermaid diagram representing the main flow.
+
+Constraints:
+- Keep it readable (avoid overly dense graphs)
+- Prefer `flowchart LR` or `flowchart TD`
+
+#### E. Edge cases table (required)
+Include a table with these columns:
+- **ID**
+- **Edge case**
+- **Impact**
+- **Proposed handling**
+- **Decision** *(leave blank if the team will decide later)*
+
+Edge case ID rules:
+- Use incremental IDs: `EC1`, `EC2`, ...
+- **Do not reset IDs** when iterating; append new ones.
+
+#### F. Acceptance criteria (required)
+Write acceptance criteria in **Given/When/Then** format.
+- Keep criteria testable
+- Include success and key failure conditions
+
+#### G. UI design guidance (required)
+Provide guidance for the key screens involved.
+
+Rules:
+- **Desktop only**
+- Include responsive guidance for **1280 / 1440 / 1920** widths
+- No mobile/tablet requirements
+- No implementation code
+- Align with design system/documentation if available in `ai-rules/` (tokens, layout guide, etc.)
+
+Minimum guidance to include:
+- Key screen(s) and purpose
+- Primary actions vs secondary actions
+- Validation and error messaging guidance
+- Loading/empty states
+- Table/list behavior (if applicable)
+
+#### H. Assumptions (required when applicable)
+Add only when missing information required inference.
+
+#### I. Open questions (required when applicable)
+Add only when the team must confirm/decide.
+
+---
+
+## Output formatting rules
+
+- Write **Markdown only**.
+- Use clear headings (`#`, `##`, `###`) and tables where helpful.
+- Link between files using relative links when possible.
+- Do **not** include implementation code, API specs, or database schemas in conception outputs.
+
+---
+
+## Quality checklist (before considering conception complete)
+
+- [ ] Epic file exists and includes personas, scope/boundaries, business value, and a complete use case list
+- [ ] Every use case has a folder and `description.md`
+- [ ] Each use case includes main scenario, Mermaid flow, edge cases, acceptance criteria, and UI guidance
+- [ ] Assumptions/Open questions are present where information is uncertain
+- [ ] No implementation code included
